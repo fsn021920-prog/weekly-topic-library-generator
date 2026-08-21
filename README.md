@@ -28,6 +28,27 @@ An agent that can search the public web. No API key is bundled. No hosted feed.
 
 Outputs are AIGC starting points. Label generated video as AI-generated on the platform you post to. Do not use a real person's likeness or a protected character in the prompts.
 
+## Full version
+
+This repo is the free lite skill: the core 5-step workflow (collect → teardown → prompt pack → grade → ship).
+
+The full version on Agensi adds:
+
+- The complete 3-dimensional scoring system (replicability × spread-odds × compliance) with S/A/B tier thresholds
+- Ready-made Markdown + JSON output templates
+- Marketing-copy support for each topic (out of scope in this free version)
+- A repeatable weekly consistency workflow with risk-flag conventions
+
+Get it on Agensi: `<AGENSI_SKILL_URL>` — $5.99 one-time, includes future updates.
+
+## More from the same creator
+
+- [ZeroUploadPDF](https://www.zerouploadpdf.dev) — private PDF upload and sharing
+- [NoteSpark](https://notespark.dev) — AI note-taking
+- [TokSpark](https://tokspark.dev) — content research for AI video
+
+⭐ Star this repo if it saved you time — it helps other creators find it.
+
 ## License
 
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Commercial use is allowed. Credit the source and keep derivatives under the same license.
