@@ -1,6 +1,9 @@
 ---
 name: weekly-topic-library-generator
 description: Weekly viral-topic library for AI video creators. Collects public trend signals from TikTok / Reels / Shorts, extracts non-copyright structure (hook, pacing, visual keywords, camera), maps a generator-ready prompt pack, and grades topics. Use when the user says generate this week's topic library, run the topic library, weekly content production, or viral teardown plus prompts.
+metadata:
+  openclaw:
+    homepage: https://github.com/fsn021920-prog/weekly-topic-library-generator
 ---
 
 # Weekly Topic Library Generator
@@ -95,4 +98,9 @@ Quality bar for a full week: at least 10 kept topics, with ≥3 S and ≥5 A. A 
 
 ## License
 
-CC BY-SA 4.0. Commercial use allowed. Credit the author and share derivatives under the same license.
+GitHub repository content: CC BY-SA 4.0. ClawHub distribution: MIT-0 per ClawHub policy.
+
+## Related skills & ecosystem
+
+Companion free skills: virtual-try-on & customer-acquisition-automation (ClawHub).
+From the notespark.dev / tokspark.dev / zerouploadpdf.dev tool family.
