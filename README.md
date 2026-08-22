@@ -39,7 +39,9 @@ The full version on Agensi adds:
 - Marketing-copy support for each topic (out of scope in this free version)
 - A repeatable weekly consistency workflow with risk-flag conventions
 
-Get it on Agensi: `<AGENSI_SKILL_URL>` — $5.99 one-time, includes future updates.
+Get it on ClawHub: https://clawhub.ai/fsn021920-prog/skills/weekly-topic-library-generator
+
+Full version coming soon on Agensi — $5.99 one-time, includes future updates.
 
 ## More from the same creator
 
