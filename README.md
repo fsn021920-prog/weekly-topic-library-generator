@@ -6,6 +6,12 @@ It looks at public short-video trend write-ups from the last seven days, pulls t
 
 It does not download other people's videos. It does not clone a specific clip. Grades are a filter so you can sort the list — they are not a forecast.
 
+## What you get (lite)
+
+- **ClawHub (free)** and **小报童 (¥19.9)** ship the *same* lite skill content found in this repo: the core 5-step collect → teardown → prompt pack → grade → ship workflow, **including the complete 3-axis scoring rubric (replicability × spread-odds × compliance) with 1–5 anchors and S/A/B thresholds**, 8 rotating search templates, and source→teardown mapping examples.
+- **Agensi (full version, coming soon)** adds: batch multi-week generation, cross-week trend dashboard, auto-publish API integration, A/B topic testing, and conversion attribution tracking.
+- **License:** the GitHub source repo is CC BY-SA 4.0 (readable/learnable); the ClawHub and 小报童 copies are MIT-0 (commercial use OK, no attribution required).
+
 ## Install
 
 Copy the `weekly-topic-library-generator` folder into your agent's skills directory:
@@ -24,24 +30,50 @@ Two files: Markdown for reading, JSON if you want to import the rows elsewhere. 
 
 An agent that can search the public web. No API key is bundled. No hosted feed.
 
+## Try it now
+
+Minimal call:
+
+> "Generate this week's topic library."
+
+Example output fragment (one topic):
+
+```
+# Weekly Topic Library — 2026 W34
+
+Synthetic / AIGC library. Prompts are starting points, not clones.
+
+## S1 — Looping-camera product reveal
+- Hook: curiosity gap — what's inside the box
+- Structure: result → process → result
+- Prompt: [style] of [subject], slow orbit camera, warm key light, 1080p 9:16
+- Grade: replicability 5 × spread-odds 4 × compliance 5 = 100 (S)
+- Risk: none — no faces, no protected IP
+```
+
 ## Rights
 
 Outputs are AIGC starting points. Label generated video as AI-generated on the platform you post to. Do not use a real person's likeness or a protected character in the prompts.
 
 ## Full version
 
-This repo is the free lite skill: the core 5-step workflow (collect → teardown → prompt pack → grade → ship).
+This repo is the free lite skill: the core 5-step workflow (collect → teardown → prompt pack → grade → ship) with the complete 3-axis scoring rubric, per-topic Quality Gate, and Markdown + JSON output.
 
 The full version on Agensi adds:
 
-- The complete 3-dimensional scoring system (replicability × spread-odds × compliance) with S/A/B tier thresholds
-- Ready-made Markdown + JSON output templates
-- Marketing-copy support for each topic (out of scope in this free version)
-- A repeatable weekly consistency workflow with risk-flag conventions
+- **Batch multi-week generation** — generate 2–4 weeks of topics in one run with cross-week deduplication
+- **Cross-week trend dashboard** — track which formats persist, which fade, and emerging signals
+- **Auto-publish API integration** — connect to your scheduling tool (Buffer, Hypefury, etc.) for queued posting
+- **A/B topic testing** — split-test two angles of the same topic and track which performs
+- **Conversion attribution** — link topics to downstream views/engagement and feed back into grading
 
 Get it on ClawHub: https://clawhub.ai/fsn021920-prog/skills/weekly-topic-library-generator
 
 Full version coming soon on Agensi.
+
+## Examples
+
+A sanitized sample library (2 topics, AI-generated): [sample-library-2026W34.md](examples/sample-library-2026W34.md)
 
 ## More from the same creator
 
@@ -53,8 +85,25 @@ Full version coming soon on Agensi.
 
 ## License
 
-GitHub repository content: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Skills published on ClawHub are MIT-0 per ClawHub's published-skill license policy.
+- **GitHub source repo:** CC BY-SA 4.0 — readable and learnable; derivatives must be shared alike.
+- **Marketplace copies (ClawHub free / 小报童 paid):** MIT-0 — use the outputs and adapt the workflow for commercial work, no attribution required.
+- **Enhanced full version (Agensi):** carries its own marketplace license.
 
 ## Version
 
-0.1.0 — 2026-08-19. Public lite skill (core workflow only).
+- **0.1.4 — 2026-08-25:** 修正 README lite/full 文案矛盾（rubric 已属 lite，不再列为付费专属）；full 版重定义。
+- **0.1.2 — 2026-08-25:** Unified license wording and added lite-vs-full "what you get" note.
+- **0.1.1 — 2026-08-25:** Engineering pass — version + tags, per-topic Quality Gate, privacy operationalization (blur PII in trend sources), examples with sanitized sample library, Try-it-now section.
+- **0.1.0 — 2026-08-19:** Initial public lite skill (core workflow only).
+
+## Repository Structure
+
+```
+weekly-topic-library-generator/
+├── SKILL.md          # main skill definition (5-step workflow + quality gate)
+├── README.md         # install + usage + examples
+├── LICENSE           # CC BY-SA 4.0 (repo) / MIT-0 (ClawHub)
+├── .gitignore
+└── examples/
+    └── sample-library-2026W34.md   # sanitized AI-generated sample (2 topics)
+```

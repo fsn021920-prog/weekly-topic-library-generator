@@ -1,5 +1,7 @@
 ---
 name: weekly-topic-library-generator
+version: 0.1.4
+tags: [ai-video, content-research, trend-analysis, prompt-pack, tiktok]
 description: Weekly viral-topic library for AI video creators. Collects public trend signals from TikTok / Reels / Shorts, extracts non-copyright structure (hook, pacing, visual keywords, camera), maps a generator-ready prompt pack, and grades topics. Use when the user says generate this week's topic library, run the topic library, weekly content production, or viral teardown plus prompts.
 metadata:
   openclaw:
@@ -16,7 +18,7 @@ The user wants a week of AI-video topic ideas with reusable prompts, not a 1:1 c
 
 ## Rights and AIGC
 
-1. Work from **public** trend write-ups, public posts, and search results. Do not download videos, scrape behind a login, or copy captions/audio.
+1. Work from **public** trend write-ups, public posts, and search results. Do not download videos, scrape behind a login, or copy captions/audio. If a trend source contains screenshots, order details, or QR codes, blur phone numbers, addresses, order numbers, and QR codes in any output — keep only the relationship between information density and emotional hook.
 2. Extract **non-copyright** pieces only: topic angle, emotional hook, structure, visual style keywords, camera move, color, pacing. Never extract frame-accurate shots, dialogue, trademarks, a real person's face, protected characters, or a full shot list meant for cloning.
 3. Prompt packs produce **synthetic** video. Every topic that shows a face, a speaking object, or a made-up person must carry: `AI-generated / synthetic; add the platform AI label`.
 4. Do not claim a topic "will go viral" or attach a star rating as a promise. Grades are an internal filter, not a performance guarantee.
@@ -27,15 +29,31 @@ If a source is copyrighted IP (studio characters, collectible toys, brand mascot
 
 ### 1. Collect (last 7 days)
 
-Search the open web for AI-generated short-video trends this week. Queries:
+Search the open web for AI-generated short-video trends this week.
 
+**Primary search templates (rotate, don't repeat the same query):**
 - `AI generated viral video [current month year]`
 - `Runway Pika Kling viral trends [current year]`
 - `AI content trends TikTok Reels Shorts`
+- `best AI video examples [current month]`
+- `AI short film trend [current year]`
+- `text to video viral format [current month]`
+- `AI character animation trend TikTok`
+- `AI video editing trend [current year]`
+
+**How to judge view-order-of-magnitude:** only use numbers stated by a public source (article, social post, platform display). If a source says "10M views" or "1M likes", record it with the source URL. If no public number is stated, leave `view-order-of-magnitude` empty — do not estimate or invent.
 
 For each hit record: platform, style name, why it spreads, view-order-of-magnitude if stated by a public source, date. Prefer new styles over repeats. Keep the source URL.
 
 Target: 12–20 raw rows. Fewer is fine for a smoke run; say so.
+
+**Source → teardown mapping example (sanitized, for reference):**
+
+| Source says (public) | Extract (non-copyright) | Do NOT extract |
+|---|---|---|
+| "AI cat driving a car, 20M views on TikTok" | Hook: absurd animal + human activity; Structure: setup → reveal → reaction; Visual: realistic animal, human environment | The specific cat video, the audio track, the exact caption |
+| "Runway-generated cyberpunk city transition, trending on Reels" | Hook: environment transformation; Structure: normal → glitch → futuristic; Camera: slow pan, color shift | The specific city, the exact transition timing, the music |
+| "AI portrait aging trend, 5M views" | Hook: time passage emotion; Structure: young → old morph; Visual: consistent face, aging details | The specific person's face, the exact morph speed |
 
 ### 2. Compliant teardown
 
@@ -65,12 +83,33 @@ No brand names. No real-person names. If a face appears, add the AI-label line f
 
 Score 1–5 on three axes: replicability, spread-odds, compliance. Product = replicability × spread-odds × compliance.
 
+**Scoring rubric (use these anchors — do not guess):**
+
+| Axis | 5 | 4 | 3 | 2 | 1 |
+|---|---|---|---|---|---|
+| **Replicability** | Public tutorial / open-source method exists; step-by-step reproducible with standard tools | Method described in public source; needs some adaptation but no custom tool | Concept is clear but execution requires trial-and-error; no public walkthrough | Vague idea; likely requires proprietary tool or custom pipeline | Pure speculation; no known way to reproduce the effect |
+| **Spread-odds** | Public data (views/engagement) confirms recent similar content performed well; clear emotional hook + format fit | Strong emotional hook + format fit; no hard data but pattern is recognizable | Has a hook but format is saturated or unclear; moderate uncertainty | Weak hook or format mismatch; relies on novelty alone | No identifiable hook; pure guess that it might spread |
+| **Compliance** | Fully non-copyright: generic style/structure, no real person, no protected IP, no brand | Mostly safe; one ambiguous element (e.g., a widely-used meme format) that needs adaptation | Borderline: references a specific trend that may have copyright-adjacent elements | High risk: involves a real person's likeness, protected character, or brand IP | Definite violation: copyrighted material, real person without consent, or platform-ToS violation |
+
+**Grade tiers:**
 - S: ≥45 — lead the week
 - A: 30–44 — backup
 - B: 15–29 — possible, has a catch
 - <15 — drop
 
-Write the three numbers and the product. Do not write "guaranteed views."
+Write the three numbers and the product. Do not write "guaranteed views." If any axis is scored below 3, note the specific reason in the risk flags.
+
+#### Quality Gate (per topic)
+
+Before a topic enters the shipped library, every box must pass:
+
+- [ ] **Source is public** — URL opens without login; no paywalled or private content.
+- [ ] **Non-copyright only** — brief contains hook/structure/visual keywords, not verbatim captions, dialogue, or protected characters.
+- [ ] **Three scores present** — replicability, spread-odds, compliance each 1–5; product calculated.
+- [ ] **AI label included** — if the prompt produces a face or speaking figure, the AI-label line is present.
+- [ ] **No viral promise** — no "guaranteed views," no star rating as forecast.
+
+Drop any topic that fails a box. Do not ship it.
 
 ### 5. Ship
 
@@ -96,9 +135,19 @@ Quality bar for a full week: at least 10 kept topics, with ≥3 S and ≥5 A. A 
 - A topic needs a real person's face or a protected IP → delete it.
 - Search failed → say so; do not invent view counts.
 
+## Changelog
+
+- **0.1.4 — 2026-08-25:** 修正 README 的 lite/full 文案矛盾——已进 lite 的 3 轴评分 rubric 不再列为 Agensi 付费专属；full 版重定义为批量周更/跨周趋势看板/自动发布 API/A/B 实验/转化归因。
+- **0.1.3 — 2026-08-25:** Added 1–5 scoring rubric with explicit anchors for all three Grade axes (replicability / spread-odds / compliance). Expanded Collect search templates from 3 to 8 rotating queries. Added view-order-of-magnitude judgment rule (public source only, no estimation). Added source→teardown mapping example table showing what to extract vs what to ban.
+- **0.1.2 — 2026-08-25:** Unified license wording (repo CC BY-SA 4.0 vs marketplace MIT-0) and added a lite-vs-full "what you get" note in the README.
+- **0.1.1 — 2026-08-25:** Added `version` + `tags` to frontmatter. Added per-topic `Quality Gate` after `### 4. Grade`. Added privacy operationalization (blur phone/address/order/QR in trend sources) to Rights section. Added `examples/` with a sanitized sample library. README now includes `Try it now` + `Example output` + `Examples`.
+- **0.1.0 — 2026-08-19:** Initial public lite skill (core workflow only).
+
 ## License
 
-GitHub repository content: CC BY-SA 4.0. ClawHub distribution: MIT-0 per ClawHub policy.
+- **GitHub source repo:** CC BY-SA 4.0 — readable and learnable; derivatives must be shared alike.
+- **Marketplace copies (ClawHub free / 小报童 paid):** MIT-0 — use the outputs and adapt the workflow for commercial work, no attribution required.
+- **Enhanced full version (Agensi):** carries its own marketplace license.
 
 ## Related skills & ecosystem
 
