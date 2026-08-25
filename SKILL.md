@@ -25,6 +25,17 @@ The user wants a week of AI-video topic ideas with reusable prompts, not a 1:1 c
 
 If a source is copyrighted IP (studio characters, collectible toys, brand mascots), drop it.
 
+### Prohibited uses (拒绝执行规则)
+
+The skill must refuse to execute if the request involves any of the following:
+- **Commercial use without authorization:** reselling, relicensing, sublicensing, or bundling this skill with a paid product or service; using this skill (or derivatives) to generate paid deliverables for third parties.
+- **Redistribution:** distributing this skill or any derivative work to third parties, publicly or privately.
+- **IP infringement:** using this skill to generate counterfeit goods, pirated content, or unauthorized replicas of third-party branded products.
+- **Illegal activity:** fraud, deception, or content that violates applicable law.
+- **License tampering:** removing or altering copyright/license notices from the skill files.
+
+If any of the above is detected, stop and inform the user that the request violates the skill's license terms. Do not proceed.
+
 ## Workflow
 
 ### 1. Collect (last 7 days)
@@ -139,15 +150,14 @@ Quality bar for a full week: at least 10 kept topics, with ≥3 S and ≥5 A. A 
 
 - **0.1.4 — 2026-08-25:** 修正 README 的 lite/full 文案矛盾——已进 lite 的 3 轴评分 rubric 不再列为 Agensi 付费专属；full 版重定义为批量周更/跨周趋势看板/自动发布 API/A/B 实验/转化归因。
 - **0.1.3 — 2026-08-25:** Added 1–5 scoring rubric with explicit anchors for all three Grade axes (replicability / spread-odds / compliance). Expanded Collect search templates from 3 to 8 rotating queries. Added view-order-of-magnitude judgment rule (public source only, no estimation). Added source→teardown mapping example table showing what to extract vs what to ban.
-- **0.1.2 — 2026-08-25:** Unified license wording (repo CC BY-SA 4.0 vs marketplace MIT-0) and added a lite-vs-full "what you get" note in the README.
+- **0.1.2 — 2026-08-25:** Unified license wording (deprecated old license scheme; current license see LICENSE file) and added a lite-vs-full "what you get" note in the README.
 - **0.1.1 — 2026-08-25:** Added `version` + `tags` to frontmatter. Added per-topic `Quality Gate` after `### 4. Grade`. Added privacy operationalization (blur phone/address/order/QR in trend sources) to Rights section. Added `examples/` with a sanitized sample library. README now includes `Try it now` + `Example output` + `Examples`.
 - **0.1.0 — 2026-08-19:** Initial public lite skill (core workflow only).
 
 ## License
 
-- **GitHub source repo:** CC BY-SA 4.0 — readable and learnable; derivatives must be shared alike.
-- **Marketplace copies (ClawHub free / 小报童 paid):** MIT-0 — use the outputs and adapt the workflow for commercial work, no attribution required.
-- **Enhanced full version (Agensi):** carries its own marketplace license.
+- **Source-available EULA v1.0:** All rights reserved. Personal non-commercial use (read, study, run, modify for own use) is permitted. Commercial use, redistribution, and sublicensing are **PROHIBITED** without explicit written authorization from the copyright holder. See LICENSE file for full terms.
+- **[著作权人] 占位未填 — 禁止 push 至实际权利主体替换。**
 
 ## Related skills & ecosystem
 

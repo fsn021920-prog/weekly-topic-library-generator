@@ -10,7 +10,7 @@ It does not download other people's videos. It does not clone a specific clip. G
 
 - **ClawHub (free)** and **小报童 (¥19.9)** ship the *same* lite skill content found in this repo: the core 5-step collect → teardown → prompt pack → grade → ship workflow, **including the complete 3-axis scoring rubric (replicability × spread-odds × compliance) with 1–5 anchors and S/A/B thresholds**, 8 rotating search templates, and source→teardown mapping examples.
 - **Agensi (full version, coming soon)** adds: batch multi-week generation, cross-week trend dashboard, auto-publish API integration, A/B topic testing, and conversion attribution tracking.
-- **License:** the GitHub source repo is CC BY-SA 4.0 (readable/learnable); the ClawHub and 小报童 copies are MIT-0 (commercial use OK, no attribution required).
+- **License:** Source-available EULA v1.0 — all rights reserved. Personal non-commercial use only. Commercial use / redistribution / sublicensing PROHIBITED without written authorization. [著作权人] 占位未填 — 禁止 push.
 
 ## Install
 
@@ -85,9 +85,8 @@ A sanitized sample library (2 topics, AI-generated): [sample-library-2026W34.md]
 
 ## License
 
-- **GitHub source repo:** CC BY-SA 4.0 — readable and learnable; derivatives must be shared alike.
-- **Marketplace copies (ClawHub free / 小报童 paid):** MIT-0 — use the outputs and adapt the workflow for commercial work, no attribution required.
-- **Enhanced full version (Agensi):** carries its own marketplace license.
+- **Source-available EULA v1.0:** All rights reserved. Personal non-commercial use (read, study, run, modify for own use) is permitted. Commercial use, redistribution, and sublicensing are **PROHIBITED** without explicit written authorization from the copyright holder. See LICENSE file for full terms.
+- **[著作权人] 占位未填 — 禁止 push 至实际权利主体替换。**
 
 ## Version
 
@@ -102,7 +101,7 @@ A sanitized sample library (2 topics, AI-generated): [sample-library-2026W34.md]
 weekly-topic-library-generator/
 ├── SKILL.md          # main skill definition (5-step workflow + quality gate)
 ├── README.md         # install + usage + examples
-├── LICENSE           # CC BY-SA 4.0 (repo) / MIT-0 (ClawHub)
+├── LICENSE           # Source-available EULA v1.0 (all rights reserved, commercial use prohibited)
 ├── .gitignore
 └── examples/
     └── sample-library-2026W34.md   # sanitized AI-generated sample (2 topics)
